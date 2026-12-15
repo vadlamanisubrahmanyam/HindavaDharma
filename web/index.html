@@ -111,7 +111,7 @@ label.sel select{min-height:44px;border-radius:10px;border:1px solid #DDB185;bac
 <div class="mini" id="mini" hidden></div>
 <script>
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const IS_APP = !!window.ReactNativeWebView;
 const native = (m) => { try { window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) {} };
 const $ = (s, r = document) => r.querySelector(s);
@@ -141,20 +141,65 @@ const loc = (l) => LOCALE[l] || l;
 
 /* ================= library ================= */
 const AR = (id, file) => 'https://archive.org/download/' + id + '/' + file;
+// an Internet Archive book part: the read-aloud text sits next to the PDF as <name>_djvu.txt
+const AP = (label, id, pdf) => ({ label, id, pdf, txt: pdf.replace(/\.pdf$/, '_djvu.txt') });
 const BIBLE = [['Genesis', 50], ['Psalms', 150], ['Proverbs', 31], ['Ecclesiastes', 12], ['Isaiah', 66], ['Matthew', 28], ['Mark', 16], ['Luke', 24], ['John', 21], ['Acts', 28], ['Romans', 16], ['1 Corinthians', 16], ['Revelation', 22]];
 const RELIGIONS = [
   { id: 'hindu', name: 'Hinduism', native: 'सनातन धर्म', sym: 'ॐ', books: [
-    { id: 'gita', title: 'Bhagavad Gita', sub: '18 chapters · 700 verses · Sanskrit with translations', kind: 'verse', src: 'gita', glyph: 'गी',
+    // ---- Itihasa ----
+    { id: 'ramayana', cat: 'Itihasa (epics)', title: 'Ramayana (Valmiki)', sub: 'tr. R. T. H. Griffith (verse), 1870–74', kind: 'text', glyph: 'रा', parts: [
+      { label: 'The Rámáyan of Válmíki', id: 'thermyanofvlmkit24869gut', pdf: 'pg24869.pdf', txt: '24869-0.txt' }] },
+    { id: 'ramcharitmanas', cat: 'Itihasa (epics)', title: 'Ramcharitmanas (Tulsidas)', sub: 'The Rámáyana of Tulsi Dás · tr. F. S. Growse, 1914', kind: 'text', glyph: 'तु', parts: [
+      AP('The Rámáyana of Tulsi Dás', 'rmyanaoftuls00tulauoft', 'rmyanaoftuls00tulauoft.pdf')] },
+    { id: 'mahabharata', cat: 'Itihasa (epics)', title: 'Mahabharata', sub: '18 Parvas · tr. Kisari Mohan Ganguli', kind: 'text', glyph: 'म', parts: [
+      { label: 'The Mahabharata of Krishna-Dwaipayana Vyasa (complete)', id: 'TheMahabharataOfKrishna-dwaipayanaVyasa', pdf: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli.pdf', txt: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli_djvu.txt' }] },
+    { id: 'harivamsa', cat: 'Itihasa (epics)', title: 'Harivamsa', sub: 'Appendix to the Mahabharata · tr. M. N. Dutt, 1897 · PDF only', kind: 'text', glyph: 'ह', parts: [
+      { label: 'A Prose English Translation of Harivamsha', id: 'AProseEnglishTranslationOfHarivamsh', pdf: 'A_Prose_English_Translation_of_Harivamsh.pdf' }] },
+    // ---- Gita ----
+    { id: 'gita', cat: 'Gita', title: 'Bhagavad Gita', sub: '18 chapters · 700 verses · Sanskrit with translations', kind: 'verse', src: 'gita', glyph: 'गी',
       scan: { label: 'The Song Celestial (Edwin Arnold, 1885)', id: 'songcelestialor00arnogoog', pdf: 'songcelestialor00arnogoog.pdf' } },
-    { id: 'upanishads', title: 'Upanishads', sub: 'Principal Upanishads · tr. F. Max Müller (1879–84)', kind: 'text', glyph: 'उ', parts: [
+    // ---- Vedas ----
+    { id: 'vedas', cat: 'Vedas', title: 'Rig Veda', sub: 'The Hymns of the Rigveda · tr. R. T. H. Griffith', kind: 'text', glyph: 'ऋ', parts: [
+      { label: 'The Hymns of the Rigveda', id: 'hymnsrigveda00grifgoog', pdf: 'hymnsrigveda00grifgoog.pdf', txt: 'hymnsrigveda00grifgoog_djvu.txt' }] },
+    { id: 'samaveda', cat: 'Vedas', title: 'Sama Veda', sub: 'The Hymns of the Sama Veda · tr. R. T. H. Griffith, 1893', kind: 'text', glyph: 'सा', parts: [
+      AP('The Hymns of the Sama Veda', 'in.ernet.dli.2015.47949', '2015.47949.The-Hymns-Of-The-Sama-Veda.pdf')] },
+    { id: 'yajurveda', cat: 'Vedas', title: 'Yajur Veda (White)', sub: 'The Texts of the White Yajurveda · tr. R. T. H. Griffith, 1899', kind: 'text', glyph: 'य', parts: [
+      AP('The White Yajurveda', 'in.ernet.dli.2015.196045', '2015.196045.The-White-Yajurveda.pdf')] },
+    { id: 'atharvaveda', cat: 'Vedas', title: 'Atharva Veda', sub: 'The Hymns of the Atharva Veda · tr. R. T. H. Griffith · 2 volumes', kind: 'text', glyph: 'अ', parts: [
+      AP('Volume 1', 'hymnsoftheatharv029640mbp', 'hymnsoftheatharv029640mbp.pdf'),
+      AP('Volume 2', 'hymnsoftheatharv029485mbp', 'hymnsoftheatharv029485mbp.pdf')] },
+    // ---- Upanishads ----
+    { id: 'upanishads', cat: 'Upanishads', title: 'Upanishads', sub: 'Principal Upanishads · tr. F. Max Müller (1879–84) · 2 parts', kind: 'text', glyph: 'उ', parts: [
       { label: 'Part 1 — Chandogya, Talavakara (Kena), Aitareya, Kaushitaki, Vajasaneyi (Isha)', id: 'upanishads01ml', pdf: 'upanishads01ml.pdf', txt: 'upanishads01ml_djvu.txt' },
       { label: 'Part 2 — Katha, Mundaka, Taittiriya, Brihadaranyaka, Svetasvatara, Prasna, Maitrayana', id: 'upanishads02ml', pdf: 'upanishads02ml.pdf', txt: 'upanishads02ml_djvu.txt' }] },
-    { id: 'vedas', title: 'Vedas', sub: 'Rig Veda hymns · tr. R. T. H. Griffith', kind: 'text', glyph: 'वे', parts: [
-      { label: 'The Hymns of the Rigveda', id: 'hymnsrigveda00grifgoog', pdf: 'hymnsrigveda00grifgoog.pdf', txt: 'hymnsrigveda00grifgoog_djvu.txt' }] },
-    { id: 'ramayana', title: 'Ramayana', sub: 'Valmiki · tr. R. T. H. Griffith (verse)', kind: 'text', glyph: 'रा', parts: [
-      { label: 'The Rámáyan of Válmíki', id: 'thermyanofvlmkit24869gut', pdf: 'pg24869.pdf', txt: '24869-0.txt' }] },
-    { id: 'mahabharata', title: 'Mahabharata', sub: '18 Parvas · tr. Kisari Mohan Ganguli', kind: 'text', glyph: 'म', parts: [
-      { label: 'The Mahabharata of Krishna-Dwaipayana Vyasa (complete)', id: 'TheMahabharataOfKrishna-dwaipayanaVyasa', pdf: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli.pdf', txt: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli_djvu.txt' }] }
+    // ---- Puranas ----
+    { id: 'bhagavatam', cat: 'Puranas', title: 'Srimad Bhagavatam', sub: 'Bhagavata Purana · English translation, 1896', kind: 'text', glyph: 'भा', parts: [
+      AP('Srimad Bhagavatam', 'in.ernet.dli.2015.52377', '2015.52377.Srimad-Bhagavatam.pdf')] },
+    { id: 'vishnupurana', cat: 'Puranas', title: 'Vishnu Purana', sub: 'tr. H. H. Wilson, 1840', kind: 'text', glyph: 'वि', parts: [
+      AP('The Vishnu Purana', 'dli.ministry.24500', 'E01587_The_Vishun_Purana_.pdf')] },
+    { id: 'devibhagavatam', cat: 'Puranas', title: 'Devi Bhagavatam', sub: 'Srimad Devi Bhagavatam · tr. Swami Vijnanananda, 1922 · first part', kind: 'text', glyph: 'दे', parts: [
+      AP('Part 1', 'srimaddevibhagav26vijnuoft', 'srimaddevibhagav26vijnuoft.pdf'),
+      AP('Part 2 (first section)', 'f1srimaddevibhag02vijnuoft', 'f1srimaddevibhag02vijnuoft.pdf')] },
+    { id: 'markandeya', cat: 'Puranas', title: 'Markandeya Purana', sub: 'Includes the Devi Mahatmya · tr. F. E. Pargiter, 1904', kind: 'text', glyph: 'मा', parts: [
+      AP('The Markandeya Purana', 'in.ernet.dli.2015.47519', '2015.47519.The-Markandeya-Purana.pdf')] },
+    { id: 'garuda', cat: 'Puranas', title: 'Garuda Purana', sub: 'tr. M. N. Dutt, 1908 · 2 volumes', kind: 'text', glyph: 'ग', parts: [
+      AP('Volume 1', 'in.ernet.dli.2015.33648', '2015.33648.The-Garuda-Purana--Vol-1.pdf'),
+      AP('Volume 2', 'in.ernet.dli.2015.189320', '2015.189320.The-Garuda-Purana--Vol-2.pdf')] },
+    { id: 'agni', cat: 'Puranas', title: 'Agni Purana', sub: 'Agni Puranam · tr. M. N. Dutt, 1903–04 · 3 volumes', kind: 'text', glyph: 'अग्', parts: [
+      AP('Volume 1', 'RediscoveringIndiaAgniPuranamVol8I', 'RediscoveringIndiaAgniPuranamVol8I.pdf'),
+      AP('Volume 2', 'in.ernet.dli.2015.33600', '2015.33600.Agni-Puranam--Vol-2.pdf'),
+      AP('Volume 3', 'in.ernet.dli.2015.189132', '2015.189132.Agni-Puranam--Vol-3.pdf')] },
+    { id: 'matsya', cat: 'Puranas', title: 'Matsya Purana', sub: 'The Matsya Puranam, 1916–17 · 2 parts', kind: 'text', glyph: 'मत्', parts: [
+      AP('Part 1', 'in.ernet.dli.2015.45856', '2015.45856.The-Matsya-Puranam.pdf'),
+      AP('Part 2', 'in.ernet.dli.2015.45858', '2015.45858.The-Matsya-Puranam--Pt-2.pdf')] },
+    // ---- Darshana & Dharma ----
+    { id: 'yogasutras', cat: 'Darshana & Dharma', title: 'Yoga Sutras of Patanjali', sub: 'The Yoga-System of Patañjali · tr. J. H. Woods, 1914', kind: 'text', glyph: 'यो', parts: [
+      AP('The Yoga-System of Patañjali', 'yogasystemofpata00wooduoft', 'yogasystemofpata00wooduoft.pdf')] },
+    { id: 'brahmasutras', cat: 'Darshana & Dharma', title: 'Brahma Sutras', sub: 'Vedanta-Sutras with Shankara’s commentary · tr. G. Thibaut, 1890 · 2 parts', kind: 'text', glyph: 'ब्र', parts: [
+      AP('Part 1', 'vedntasutrastr01bdar', 'vedntasutrastr01bdar.pdf'),
+      AP('Part 2', 'vedntasutrastr02bdar', 'vedntasutrastr02bdar.pdf')] },
+    { id: 'manusmriti', cat: 'Darshana & Dharma', title: 'Manusmriti', sub: 'The Laws of Manu · tr. G. Bühler, 1886', kind: 'text', glyph: 'मनु', parts: [
+      AP('The Laws of Manu', 'lawsofmanu00bh', 'lawsofmanu00bh.pdf')] }
   ] },
   { id: 'buddhism', name: 'Buddhism', native: 'Dhamma', sym: '☸︎', books: [
     { id: 'dhammapada', title: 'Dhammapada', sub: 'Verses of the Buddha · tr. F. Max Müller (1881)', kind: 'text', glyph: '☸︎', parts: [
@@ -384,6 +429,10 @@ const IC = {
   pdf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>',
   ear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H4zM17 14h3v6h-3z"/></svg>',
   globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
+  first: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6"/></svg>',
+  last: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  fwd: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   stop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
 };
 const langChips = (cur, act) => '<div class="chips">' + LANGS.map(([c, , n]) => `<button class="chip${c === cur ? ' on' : ''}" data-act="${act}" data-v="${c}" aria-pressed="${c === cur}">${esc(n)}</button>`).join('') + '</div>';
@@ -450,21 +499,31 @@ async function votd() {
 }
 
 /* ---------- religion ---------- */
-V.religion = (c) => {
-  const r = RELIGIONS.find((x) => x.id === c.r) || RELIGIONS[0];
-  setHead(r.name, r.native + ' · choose a book');
-  $('#view').innerHTML = `
-    <div class="kick">Step 2 · Choose a book</div>
-    <div class="list">${r.books.map((b) => `
+const bookCard = (b) => `
       <div class="card book">
-        <div class="cover" aria-hidden="true">${b.glyph}</div>
+        <div class="cover" aria-hidden="true" style="${b.glyph.length > 2 ? 'font-size:18px' : ''}">${b.glyph}</div>
         <div class="tx"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small>
           <div class="row" style="margin-top:10px">
-            <button class="btn pri" data-act="go" data-v="book" data-b="${b.id}">${b.kind === 'verse' ? IC.play + ' Verses' : IC.ear + ' Listen'}</button>
+            <button class="btn pri" data-act="go" data-v="book" data-b="${b.id}">${b.kind === 'verse' ? IC.play + ' Verses' : (b.parts.some((p) => p.txt) ? IC.ear + ' Listen' : 'Open')}</button>
             ${b.kind === 'text' || b.scan ? `<button class="btn" data-act="pdf" data-b="${b.id}">${IC.pdf} PDF</button>` : ''}
           </div>
         </div>
-      </div>`).join('')}</div>
+      </div>`;
+V.religion = (c) => {
+  const r = RELIGIONS.find((x) => x.id === c.r) || RELIGIONS[0];
+  setHead(r.name, r.native + ' · choose a book');
+  const cats = [];
+  r.books.forEach((b) => { const k = b.cat || ''; let g = cats.find((x) => x.k === k); if (!g) cats.push(g = { k, books: [] }); g.books.push(b); });
+  const grouped = cats.length > 1;
+  $('#view').innerHTML = `
+    <div class="kick">Step 2 · Choose a book</div>
+    ${r.books.length > 3 ? `<label class="sel" style="font-size:15px">Choose a book (${r.books.length})
+      <select data-change="pickBook" style="font-size:16px;min-height:50px;border:2px solid var(--saf)">
+        <option value="">— Select —</option>
+        ${grouped ? cats.map((g) => `<optgroup label="${esc(g.k)}">${g.books.map((b) => `<option value="${b.id}">${esc(b.title)}</option>`).join('')}</optgroup>`).join('') : r.books.map((b) => `<option value="${b.id}">${esc(b.title)}</option>`).join('')}
+      </select></label>` : ''}
+    ${grouped ? cats.map((g) => `<div class="kick" style="margin-top:6px">${esc(g.k)}</div><div class="list">${g.books.map(bookCard).join('')}</div>`).join('')
+      : `<div class="list">${r.books.map(bookCard).join('')}</div>`}
     <p class="muted" style="font-size:13px;line-height:1.5;margin:0">Texts are public-domain editions from the Internet Archive and open scripture libraries.</p>`;
 };
 function pdfFor(b) {
@@ -485,12 +544,12 @@ V.book = async (c, seq) => {
         <div class="card" style="display:flex;flex-direction:column;gap:12px">
           <b style="font-size:15px">${esc(p.label)}</b>
           <div class="row">
-            <button class="btn pri" data-act="read" data-b="${b.id}" data-p="${i}">${IC.ear} ${pos && pos.part === i ? 'Resume listening' : 'Read aloud'}</button>
-            <button class="btn" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button>
+            ${p.txt ? `<button class="btn pri" data-act="read" data-b="${b.id}" data-p="${i}">${IC.ear} ${pos && pos.part === i ? 'Resume listening' : 'Read aloud'}</button>` : '<span class="muted" style="font-size:13px">No text version for read aloud — PDF only</span>'}
+            <button class="btn${p.txt ? '' : ' pri'}" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button>
             <button class="btn" data-act="open" data-u="https://archive.org/details/${esc(p.id)}">${IC.globe} View online</button>
           </div>
         </div>`).join('')}
-      <p class="muted" style="font-size:13px;line-height:1.5;margin:0">PDFs are scanned books and can be large (7–36 MB). Read aloud streams the text page by page, and can translate each passage into ${esc(langName(S.lang))} as it reads.</p>`;
+      <p class="muted" style="font-size:13px;line-height:1.5;margin:0">PDFs are scanned books and can be large (7–85 MB), so they open slowly on mobile data. Read aloud streams the text page by page, and can translate each passage into ${esc(langName(S.lang))} as it reads.</p>`;
     return;
   }
   const src = SRC[b.src];
@@ -722,7 +781,7 @@ async function fetchPage(off) {
     let k = text.indexOf('\n\n'); if (k < 0 || k > 3000) k = text.indexOf('\n');
     if (k > 0) { skipped = new TextEncoder().encode(text.slice(0, k)).length; text = text.slice(k); }
   }
-  const last = buf.length < PAGE;   // Content-Range is not exposed cross-origin, so a short read marks the end
+  const last = buf.length < PAGE || (R.total > 0 && off + buf.length >= R.total);   // Content-Range is not exposed cross-origin, so a short read marks the end
   if (!last) {
     let k = text.lastIndexOf('\n\n'); if (k < text.length * 0.4) k = text.lastIndexOf(' ');
     if (k > 0) text = text.slice(0, k);
@@ -773,16 +832,18 @@ V.reader = () => {
       <div class="row" style="gap:10px"><div class="bar" style="flex:1"><i id="rprog"></i></div><span class="muted" style="font-size:12px" id="rpc">0%</span></div>
       <label class="row" style="gap:10px;font-size:13px">Jump to <input type="range" min="0" max="99" step="1" value="0" data-change="seek" style="flex:1;accent-color:var(--saf)" aria-label="Jump to position in book"></label>
       <div class="ctrls">
-        <button class="cbtn" data-act="rprev" aria-label="Previous page">${IC.prev}</button>
+        <button class="cbtn" data-act="rfirst" aria-label="First page">${IC.first}</button>
+        <button class="cbtn" data-act="rprev" aria-label="Previous page">${IC.back}</button>
         <button class="play" data-act="rplay" id="rplay" aria-label="${R.playing ? 'Pause' : 'Read aloud'}">${R.playing ? IC.pause : IC.play}</button>
-        <button class="cbtn" data-act="rnext" aria-label="Next page">${IC.next}</button>
+        <button class="cbtn" data-act="rnext" aria-label="Next page">${IC.fwd}</button>
+        <button class="cbtn" data-act="rlast" aria-label="Last page">${IC.last}</button>
       </div>
       <label class="sel" style="flex-direction:row;align-items:center;justify-content:center;gap:10px">Read in
         <select data-change="rlang"><option value="off"${R.trLang === 'off' ? ' selected' : ''}>English (original)</option>${LANGS.filter((l) => l[0] !== 'en').map(([c, n, nn]) => `<option value="${c}"${R.trLang === c ? ' selected' : ''}>${esc(nn)} (${n}, translated)</option>`).join('')}</select></label>
     </div>
     <div id="rtr" class="trbox" hidden></div>
     <div class="card page" id="page"><span class="spin"></span></div>
-    <div class="row"><button class="btn" data-act="rprev">${IC.prev} Previous page</button><button class="btn" data-act="rnext">Next page ${IC.next}</button><button class="btn" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button></div>
+    <div class="row"><button class="btn" data-act="rfirst">${IC.first} First page</button><button class="btn" data-act="rprev">${IC.back} Previous</button><button class="btn" data-act="rnext">Next ${IC.fwd}</button><button class="btn" data-act="rlast">Last page ${IC.last}</button><button class="btn" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button></div>
     <p class="muted" style="font-size:13px;margin:0">Tap any sentence to start reading from there. The text comes from the scanned book, so it may contain small errors.</p>`;
   if (R.chunks.length) loadPage().catch(() => {});
 };
@@ -824,6 +885,22 @@ async function rPage(d) {
   const was = R.playing; R.playing = false; stopSpeak();
   if (d > 0) { if (R.next < 0) { toast('Last page'); return; } R.hist.push(R.off); R.off = R.next; }
   else { if (!R.hist.length) { toast('First page'); return; } R.off = R.hist.pop(); }
+  R.i = 0; await loadPage().catch(() => {}); window.scrollTo(0, 0);
+  if (was) rPlay();
+}
+async function rJump(where) {
+  const was = R.playing; R.playing = false; stopSpeak();
+  if (where === 'first') {
+    if (R.off === 0) { toast('Already on the first page'); return; }
+    R.hist = []; R.off = 0;
+  } else {
+    if (R.next < 0) { toast('Already on the last page'); return; }
+    if (R.full != null) { R.hist.push(R.off); const k = R.full.lastIndexOf('\n\n', R.full.length - PAGE * 0.6); R.off = Math.max(0, k > 0 ? k : R.full.length - PAGE); }
+    else {
+      if (!R.total) { toast('Still loading the book size, try again'); return; }
+      R.hist.push(R.off); R.off = Math.max(0, R.total - Math.floor(PAGE * 0.8)); R.trim = R.off > 0;
+    }
+  }
   R.i = 0; await loadPage().catch(() => {}); window.scrollTo(0, 0);
   if (was) rPlay();
 }
@@ -893,6 +970,8 @@ const ACT = {
   rplay: () => rPlay(),
   rprev: () => rPage(-1),
   rnext: () => rPage(1),
+  rfirst: () => rJump('first'),
+  rlast: () => rJump('last'),
   rchunk: (d) => { R.i = +d.i; if (R.playing) { R.playing = false; stopSpeak(); } rPlay(); },
   toPlayer: () => { stack.push({ v: 'player' }); render(); },
   toReader: () => { stack.push({ v: 'reader' }); render(); },
@@ -911,7 +990,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target.closest('[data-change]'); if (!el) return;
   const k = el.dataset.change;
-  if (k === 'mode') { S.mode = el.value; saveS(); }
+  if (k === 'pickBook') { if (el.value) go('book', { b: el.value }); }
+  else if (k === 'mode') { S.mode = el.value; saveS(); }
   else if (k === 'auto') { S.auto = el.checked; saveS(); }
   else if (k === 'voice') { S.voice = el.value; saveS(); }
   else if (k === 'rate') { S.rate = +el.value; saveS(); }

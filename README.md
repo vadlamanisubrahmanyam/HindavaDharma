@@ -11,8 +11,8 @@ Read and listen to sacred texts: choose a religion, open its books as PDF, have 
 
 | Religion | Books | How they work |
 |---|---|---|
-| Hinduism | Bhagavad Gita | Verse player: Sanskrit, transliteration, translation; play verse / translation / both, auto-play next verse, PDF of any chapter |
-| | Upanishads, Vedas (Rig Veda), Ramayana, Mahabharata | Scanned public-domain PDF + read aloud page by page, optionally translated as it reads |
+| Hinduism (20 books, chosen from a drop-down) | Bhagavad Gita | Verse player: Sanskrit, transliteration, translation; play verse / translation / both, auto-play next verse, PDF of any chapter |
+| | Ramayana, Ramcharitmanas, Mahabharata, Harivamsa (PDF only); Rig, Sama, Yajur, Atharva Veda; Upanishads; Srimad Bhagavatam, Vishnu, Devi Bhagavatam, Markandeya, Garuda, Agni, Matsya Puranas; Yoga Sutras, Brahma Sutras, Manusmriti | Scanned public-domain PDF + read aloud page by page (first, previous, next, last page, jump to %), optionally translated as it reads |
 | Buddhism | Dhammapada | PDF + read aloud |
 | Jainism | Jaina Sutras | PDF + read aloud |
 | Sikhism | The Sikh Religion (Macauliffe, incl. Japji) | PDF + read aloud |

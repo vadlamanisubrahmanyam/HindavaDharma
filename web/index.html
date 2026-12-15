@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#B54708">
+<title>HindavaDharma · Sacred texts to read and hear</title>
+<meta name="description" content="Choose a religion, read its sacred texts as PDF, listen to them aloud, and translate any verse into Telugu, Hindi, English and more. Developed by Subrahmanyam.">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--saf:#B54708;--deep:#7C2D12;--bright:#FF9933;--cream:#FFF4E6;--card:#FFFFFF;--line:#F1D2AE;--ink:#1F1F1F;--muted:#6B5A4E;--soft:#FFF9F1;--track:#F8DDBF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,'Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:96px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--saf)}
+.wm{position:fixed;inset:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;opacity:.07}
+.wm .om{font-family:'Noto Sans Devanagari',sans-serif;font-size:min(60vw,360px);line-height:1;color:#E8730C}
+.wm svg{width:min(42vw,250px);height:min(42vw,250px)}
+header.top{position:sticky;top:0;z-index:40;background:var(--saf);color:#fff;border-bottom:4px solid var(--bright)}
+.top .in{max-width:1000px;margin:0 auto;padding:10px 12px;display:flex;align-items:center;gap:8px;min-height:60px}
+.top .logo{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--saf);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Devanagari',sans-serif;font-size:26px;font-weight:600;flex:none}
+.top .ttl{flex:1;min-width:0}
+.top .ttl b{display:block;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ttl small{display:block;font-size:12px;color:#FFE3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.top .ib{color:#fff}
+.top .ib:hover{background:rgba(255,255,255,.14)}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+h2{margin:0;font-size:20px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saf)}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rel{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;min-height:118px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.rel .sym{width:46px;height:46px;border-radius:23px;background:var(--cream);color:var(--saf);display:flex;align-items:center;justify-content:center;font-size:26px;font-family:'Noto Sans Devanagari','Segoe UI Symbol','Noto Sans Symbols',sans-serif}
+.rel b{font-size:17px}.rel small{color:var(--muted);font-size:12px}
+.rel.on,.rel:hover{border-color:var(--saf)}
+.rel.hi{background:var(--saf);color:#fff;border-color:var(--saf)}.rel.hi .sym{background:#fff}.rel.hi small{color:#FFE3C7}
+.book{display:flex;gap:14px;align-items:center}
+.cover{width:56px;height:74px;flex:none;border-radius:8px;background:linear-gradient(160deg,var(--saf),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Devanagari',sans-serif;font-size:24px;box-shadow:inset 0 0 0 3px rgba(255,153,51,.6)}
+.book .tx{flex:1;min-width:0}
+.book .tx b{font-size:16px;display:block}
+.book .tx small{font-size:13px;color:var(--muted);display:block;margin-top:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--saf);background:#fff;color:var(--saf);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--saf);color:#fff}
+.btn.dark{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #DDB185;background:#fff;font-size:14px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;width:100%}
+.item .n{width:36px;height:36px;border-radius:18px;background:var(--cream);color:var(--deep);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.item .tx{flex:1;min-width:0}.item .tx b{display:block;font-size:15px}.item .tx small{display:block;font-size:12px;color:var(--muted)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.numgrid button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.numgrid button.on{background:var(--saf);color:#fff;border-color:var(--saf)}
+.verse{text-align:center;display:flex;flex-direction:column;gap:10px}
+.orig{font-size:22px;line-height:1.7;white-space:pre-line;font-family:'Noto Sans Devanagari',sans-serif}
+.orig.ar{font-family:'Noto Naskh Arabic',serif;font-size:26px;direction:rtl}
+.orig.en{font-family:Georgia,serif;font-size:19px;white-space:normal}
+.translit{font-size:14px;line-height:1.5;color:var(--muted);font-style:italic;white-space:pre-line}
+.speak-on{background:#FFE0BF;border-radius:8px}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--saf);width:0}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:16px}
+.cbtn{width:48px;height:48px;border-radius:24px;border:1px solid #DDB185;background:#fff;display:flex;align-items:center;justify-content:center}
+.play{width:64px;height:64px;border-radius:32px;border:0;background:var(--saf);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(181,71,8,.35)}
+.trbox{background:var(--soft);border:1px dashed #DDB185;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.trtext{font-size:16px;line-height:1.65;white-space:pre-line}
+.page{font-family:Georgia,'Noto Sans Devanagari',serif;font-size:17px;line-height:1.75}
+.page p{margin:0 0 12px}
+.page span.c{cursor:pointer;border-radius:4px}
+.page span.c:hover{background:#FFF0DE}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.mini .in{max-width:980px;margin:0 auto;background:var(--deep);color:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mini .tx{flex:1;min-width:0;cursor:pointer}.mini b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{display:block;font-size:12px;color:#FFD9B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .ib{color:#fff;background:rgba(255,255,255,.12)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;text-align:center}
+.foot{font-size:13px;color:var(--muted);text-align:center;padding:8px 0 4px}
+label.sel{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+label.sel select{min-height:44px;border-radius:10px;border:1px solid #DDB185;background:#fff;padding:0 10px;font-weight:400}
+.toggle{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--saf)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--track);border-top-color:var(--saf);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.two{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.two{grid-template-columns:3fr 2fr}h1{font-size:34px}}
+:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true">
+  <div class="om">ॐ</div>
+  <svg viewBox="0 0 100 100" fill="none" stroke="#E8730C" stroke-width="9" stroke-linecap="square"><path d="M50 10V90M10 50H90M50 10H90M90 50V90M50 90H10M10 50V10"/><circle cx="30" cy="30" r="6" fill="#E8730C" stroke="none"/><circle cx="70" cy="30" r="6" fill="#E8730C" stroke="none"/><circle cx="30" cy="70" r="6" fill="#E8730C" stroke="none"/><circle cx="70" cy="70" r="6" fill="#E8730C" stroke="none"/></svg>
+</div>
+<header class="top"><div class="in">
+  <button class="ib" id="backBtn" aria-label="Back" data-act="back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="logo" aria-hidden="true">ॐ</div>
+  <div class="ttl"><b id="hTitle">HindavaDharma</b><small id="hSub">Sacred texts to read and hear</small></div>
+  <button class="ib" aria-label="Settings" data-act="go" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+</div></header>
+<main id="view"></main>
+<div class="mini" id="mini" hidden></div>
+<script>
+'use strict';
+const VERSION = '1.0.0';
+const IS_APP = !!window.ReactNativeWebView;
+const native = (m) => { try { window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ================= storage ================= */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('hd_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('hd_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const S = Object.assign({ lang: 'te', voice: 'female', rate: 1, mode: 'both', auto: true }, store.get('settings', {}));
+const saveS = () => store.set('settings', S);
+const POS = store.get('pos', {});   // last place per book
+const savePos = () => store.set('pos', POS);
+
+/* ================= languages ================= */
+const LANGS = [
+  ['en', 'English', 'English'], ['te', 'Telugu', 'తెలుగు'], ['hi', 'Hindi', 'हिन्दी'], ['ta', 'Tamil', 'தமிழ்'],
+  ['kn', 'Kannada', 'ಕನ್ನಡ'], ['ml', 'Malayalam', 'മലയാളം'], ['mr', 'Marathi', 'मराठी'], ['bn', 'Bengali', 'বাংলা'],
+  ['gu', 'Gujarati', 'ગુજરાતી'], ['sa', 'Sanskrit', 'संस्कृतम्']
+];
+const langName = (c) => (LANGS.find((l) => l[0] === c) || [c, c, c])[2];
+const LOCALE = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN', ta: 'ta-IN', kn: 'kn-IN', ml: 'ml-IN', mr: 'mr-IN', bn: 'bn-IN', gu: 'gu-IN', ar: 'ar-SA' };
+const ttsCode = (l) => (l === 'sa' ? 'hi' : l);   // Sanskrit is read with a Hindi (Devanagari) voice
+const loc = (l) => LOCALE[l] || l;
+
+/* ================= library ================= */
+const AR = (id, file) => 'https://archive.org/download/' + id + '/' + file;
+const BIBLE = [['Genesis', 50], ['Psalms', 150], ['Proverbs', 31], ['Ecclesiastes', 12], ['Isaiah', 66], ['Matthew', 28], ['Mark', 16], ['Luke', 24], ['John', 21], ['Acts', 28], ['Romans', 16], ['1 Corinthians', 16], ['Revelation', 22]];
+const RELIGIONS = [
+  { id: 'hindu', name: 'Hinduism', native: 'सनातन धर्म', sym: 'ॐ', books: [
+    { id: 'gita', title: 'Bhagavad Gita', sub: '18 chapters · 700 verses · Sanskrit with translations', kind: 'verse', src: 'gita', glyph: 'गी',
+      scan: { label: 'The Song Celestial (Edwin Arnold, 1885)', id: 'songcelestialor00arnogoog', pdf: 'songcelestialor00arnogoog.pdf' } },
+    { id: 'upanishads', title: 'Upanishads', sub: 'Principal Upanishads · tr. F. Max Müller (1879–84)', kind: 'text', glyph: 'उ', parts: [
+      { label: 'Part 1 — Chandogya, Talavakara (Kena), Aitareya, Kaushitaki, Vajasaneyi (Isha)', id: 'upanishads01ml', pdf: 'upanishads01ml.pdf', txt: 'upanishads01ml_djvu.txt' },
+      { label: 'Part 2 — Katha, Mundaka, Taittiriya, Brihadaranyaka, Svetasvatara, Prasna, Maitrayana', id: 'upanishads02ml', pdf: 'upanishads02ml.pdf', txt: 'upanishads02ml_djvu.txt' }] },
+    { id: 'vedas', title: 'Vedas', sub: 'Rig Veda hymns · tr. R. T. H. Griffith', kind: 'text', glyph: 'वे', parts: [
+      { label: 'The Hymns of the Rigveda', id: 'hymnsrigveda00grifgoog', pdf: 'hymnsrigveda00grifgoog.pdf', txt: 'hymnsrigveda00grifgoog_djvu.txt' }] },
+    { id: 'ramayana', title: 'Ramayana', sub: 'Valmiki · tr. R. T. H. Griffith (verse)', kind: 'text', glyph: 'रा', parts: [
+      { label: 'The Rámáyan of Válmíki', id: 'thermyanofvlmkit24869gut', pdf: 'pg24869.pdf', txt: '24869-0.txt' }] },
+    { id: 'mahabharata', title: 'Mahabharata', sub: '18 Parvas · tr. Kisari Mohan Ganguli', kind: 'text', glyph: 'म', parts: [
+      { label: 'The Mahabharata of Krishna-Dwaipayana Vyasa (complete)', id: 'TheMahabharataOfKrishna-dwaipayanaVyasa', pdf: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli.pdf', txt: 'MahabharataOfVyasa-EnglishTranslationByKMGanguli_djvu.txt' }] }
+  ] },
+  { id: 'buddhism', name: 'Buddhism', native: 'Dhamma', sym: '☸︎', books: [
+    { id: 'dhammapada', title: 'Dhammapada', sub: 'Verses of the Buddha · tr. F. Max Müller (1881)', kind: 'text', glyph: '☸︎', parts: [
+      { label: 'The Dhammapada', id: 'dhammapadacollection01ml', pdf: 'dhammapadacollection01ml.pdf', txt: 'dhammapadacollection01ml_djvu.txt' }] }
+  ] },
+  { id: 'jainism', name: 'Jainism', native: 'जिन धर्म', sym: 'जि', books: [
+    { id: 'jaina', title: 'Jaina Sutras', sub: 'Akaranga & Kalpa Sutra · tr. Hermann Jacobi (1884)', kind: 'text', glyph: 'जि', parts: [
+      { label: 'Jaina Sutras, Part 1', id: 'in.ernet.dli.2015.37732', pdf: '2015.37732.Jaina-Sutras--Pt-1.pdf', txt: '2015.37732.Jaina-Sutras--Pt-1_djvu.txt' }] }
+  ] },
+  { id: 'sikhism', name: 'Sikhism', native: 'ਸਿੱਖੀ', sym: '☬︎', books: [
+    { id: 'sikh', title: 'The Sikh Religion', sub: 'Gurus & sacred writings incl. Japji · M. A. Macauliffe (1909)', kind: 'text', glyph: '☬︎', parts: [
+      { label: 'Volume 1 (Guru Nanak, Japji)', id: 'thesikhreligion01macauoft', pdf: 'thesikhreligion01macauoft.pdf', txt: 'thesikhreligion01macauoft_djvu.txt' }] }
+  ] },
+  { id: 'christianity', name: 'Christianity', native: 'Holy Bible', sym: '✝︎', books: [
+    { id: 'bible', title: 'Holy Bible (King James)', sub: 'Selected books · verse by verse', kind: 'verse', src: 'bible', glyph: '✝︎' }
+  ] },
+  { id: 'islam', name: 'Islam', native: 'القرآن', sym: '☪︎', books: [
+    { id: 'quran', title: 'Holy Quran', sub: '114 surahs · Arabic with translation', kind: 'verse', src: 'quran', glyph: '☪︎',
+      scan: { label: 'The Koran (tr. J. M. Rodwell)', id: 'koranrodw00rodwuoft', pdf: 'koranrodw00rodwuoft.pdf' } }
+  ] }
+];
+const findBook = (id) => { for (const r of RELIGIONS) for (const b of r.books) if (b.id === id) return { r, b }; return {}; };
+
+/* ================= network helpers ================= */
+const jcache = {};
+async function getJSON(url) {
+  if (jcache[url]) return jcache[url];
+  const p = fetch(url).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  jcache[url] = p; p.catch(() => delete jcache[url]);
+  return p;
+}
+const tcache = store.get('tcache', {});
+let tkeys = Object.keys(tcache);
+async function translate(text, sl, tl) {
+  text = String(text || '').trim();
+  if (!text || sl === tl) return text;
+  const key = sl + '|' + tl + '|' + text.slice(0, 400);
+  if (tcache[key]) return tcache[key];
+  let out = '';
+  try {
+    // long passages go in pieces so the URL stays short
+    const parts = chunkText(text, 1500);
+    for (const part of parts) {
+      const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(part);
+      const d = await (await fetch(u)).json();
+      for (const seg of d[0] || []) if (seg[0]) out += seg[0];
+      out += ' ';
+    }
+    out = out.trim();
+  } catch (e) {
+    try {
+      const d = await (await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=' + sl + '|' + tl)).json();
+      out = d.responseData && d.responseData.translatedText;
+    } catch (e2) {}
+    if (!out) throw new Error(navigator.onLine === false ? 'You are offline' : 'Translation service unavailable');
+  }
+  tcache[key] = out; tkeys.push(key);
+  if (tkeys.length > 800) tkeys.splice(0, 200).forEach((k) => delete tcache[k]);
+  store.set('tcache', tcache);
+  return out;
+}
+
+/* ================= verse sources ================= */
+const SRC = {
+  gita: {
+    origLang: 'sa',
+    async parts() { return null; },
+    async chapters() {
+      const d = await getJSON('https://vedicscriptures.github.io/chapters/');
+      return d.map((c) => ({ n: c.chapter_number, title: c.translation || ('Chapter ' + c.chapter_number), sub: c.name + ' · ' + c.verses_count + ' verses', count: c.verses_count }));
+    },
+    async count(part, ch) { return (await this.chapters()).find((c) => c.n === ch).count; },
+    async verse(part, ch, v) {
+      const d = await getJSON('https://vedicscriptures.github.io/slok/' + ch + '/' + v + '/');
+      const en = (d.siva && d.siva.et || d.purohit && d.purohit.et || '').replace(/^\s*\d+\.\d+\s*/, '').trim();
+      const hi = (d.tej && d.tej.ht || '').replace(/।।\s*\d+\.\d+\s*।।/g, '').replace(/\?/g, ',').trim();
+      return { orig: d.slok.replace(/\|\|[\d\-२-९०१]+\|\|/g, '||').trim(), translit: (d.transliteration || '').replace(/\|\|[\d\-]+\|\|/g, '||').trim(), en, native: hi ? { hi } : {}, label: 'Gita ' + ch + '.' + v };
+    },
+    chapterName: (ch) => 'Chapter ' + ch
+  },
+  bible: {
+    origLang: 'en',
+    async parts() { return BIBLE.map(([n, c]) => ({ id: n, title: n, count: c })); },
+    async chapters(part) { const c = (BIBLE.find((b) => b[0] === part) || BIBLE[0])[1]; return Array.from({ length: c }, (_, i) => ({ n: i + 1, title: part + ' ' + (i + 1) })); },
+    async load(part, ch) { return getJSON('https://bible-api.com/' + encodeURIComponent(part) + '+' + ch + '?translation=kjv'); },
+    async count(part, ch) { return (await this.load(part, ch)).verses.length; },
+    async verse(part, ch, v) {
+      const d = await this.load(part, ch); const x = d.verses[v - 1];
+      const t = x.text.replace(/\s+/g, ' ').trim();
+      return { orig: t, translit: '', en: t, native: {}, label: part + ' ' + ch + ':' + v };
+    },
+    chapterName: (ch, part) => part + ' ' + ch
+  },
+  quran: {
+    origLang: 'ar',
+    async parts() { return null; },
+    async chapters() {
+      const d = await getJSON('https://api.alquran.cloud/v1/surah');
+      return d.data.map((s) => ({ n: s.number, title: s.englishName + ' · ' + s.englishNameTranslation, sub: s.name + ' · ' + s.numberOfAyahs + ' ayahs', count: s.numberOfAyahs }));
+    },
+    async count(part, ch) { return (await this.chapters()).find((c) => c.n === ch).count; },
+    async load(ch) { return getJSON('https://api.alquran.cloud/v1/surah/' + ch + '/editions/quran-uthmani,en.transliteration,en.pickthall'); },
+    async verse(part, ch, v) {
+      const d = (await this.load(ch)).data;
+      return { orig: d[0].ayahs[v - 1].text.replace(/﻿/g, ''), translit: d[1].ayahs[v - 1].text, en: d[2].ayahs[v - 1].text, native: {}, label: 'Quran ' + ch + ':' + v };
+    },
+    chapterName: (ch) => 'Surah ' + ch
+  }
+};
+async function verseIn(vs, lang) {
+  if (lang === 'en') return vs.en;
+  if (vs.native[lang]) return vs.native[lang];
+  return translate(vs.en, 'en', lang);
+}
+
+/* ================= speech ================= */
+let webVoices = [];
+if ('speechSynthesis' in window) { const lv = () => (webVoices = speechSynthesis.getVoices()); lv(); speechSynthesis.onvoiceschanged = lv; }
+const FEMALE_RE = /female|woman|swara|heera|kalpana|lekha|shruti|aditi|raveena|veena|lata|zira|hazel|susan|samantha|karen|x-hia|x-hic|x-tea|x-tec|x-tad|x-tag|-f-|_f_/i;
+const MALE_RE = /(^|[^e])male|\bman\b|ravi|hemant|madhur|mohan|prabhat|valluvar|kumar|david|mark|george|x-hid|x-hie|x-teb|x-ted|x-tac|x-tae|-m-|_m_/i;
+const gender = (s) => (MALE_RE.test(s) ? 'male' : FEMALE_RE.test(s) ? 'female' : '');
+const sameLang = (vl, l) => String(vl || '').replace('_', '-').toLowerCase().split('-')[0] === l;
+const appVoices = {}; const voiceWait = {};
+function voicesFor(l) {
+  if (!IS_APP) return Promise.resolve(webVoices.filter((v) => sameLang(v.lang, l)).map((v) => ({ id: v.voiceURI || v.name, g: gender(v.name), local: v.localService })));
+  if (appVoices[l]) return Promise.resolve(appVoices[l]);
+  return new Promise((res) => {
+    (voiceWait[l] = voiceWait[l] || []).push(res); native({ t: 'voices', code: l });
+    setTimeout(() => { if (voiceWait[l]) { voiceWait[l].forEach((r) => r([])); delete voiceWait[l]; } }, 2500);
+  });
+}
+function onVoiceList(m) {
+  const list = (m.voices || []).filter((v) => sameLang(v.lang, m.code)).map((v) => ({ id: v.id, g: gender((v.name || '') + ' ' + v.id), local: !/network/i.test(v.id) }));
+  appVoices[m.code] = list; (voiceWait[m.code] || []).forEach((r) => r(list)); delete voiceWait[m.code];
+}
+function pickVoice(list) {
+  const want = S.voice;
+  const v = list.find((x) => x.g === want && x.local) || list.find((x) => x.g === want) || (want === 'female' ? list.find((x) => x.g !== 'male') : null) || list[0];
+  return v ? { v, pitch: want === 'male' && v.g !== 'male' ? 0.75 : 1 } : null;
+}
+function chunkText(t, n = 220) {
+  const out = []; let s = String(t).trim();
+  while (s.length > n) {
+    let i = s.lastIndexOf(' ', n);
+    const p = Math.max(s.lastIndexOf('. ', n), s.lastIndexOf('; ', n), s.lastIndexOf(', ', n), s.lastIndexOf('। ', n), s.lastIndexOf('| ', n));
+    if (p > n * 0.35) i = p + 1;
+    if (i < 20) i = n;
+    out.push(s.slice(0, i)); s = s.slice(i).trim();
+  }
+  if (s) out.push(s);
+  return out;
+}
+// One spoken piece at a time; speakAll resolves true when finished, false when stopped.
+let speakToken = 0, pending = null;
+const audio = new Audio();
+function stopSpeak() {
+  speakToken++;
+  try { audio.pause(); audio.removeAttribute('src'); } catch (e) {}
+  if (IS_APP) native({ t: 'stopSpeak' }); else if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (pending) { const p = pending; pending = null; p(false); }
+}
+function playUrl(text, l, rate, tok) {
+  return new Promise((res) => {
+    const tl = ttsCode(l);
+    audio.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(text);
+    const deep = S.voice === 'male'; const r = (rate || 1) * (deep ? 0.88 : 1);
+    audio.defaultPlaybackRate = r; audio.playbackRate = r;
+    try { audio.preservesPitch = !deep; } catch (e) {}
+    pending = res;
+    audio.onended = () => { if (pending === res) { pending = null; res(tok === speakToken); } };
+    audio.onerror = () => { if (pending === res) { pending = null; toast('Could not play voice — check internet'); res(false); } };
+    const p = audio.play(); if (p && p.catch) p.catch(() => { if (pending === res) { pending = null; res(false); } });
+  });
+}
+let ttsId = 0; const appWait = {};
+async function speakPiece(text, l, tok) {
+  const code = ttsCode(l), rate = S.rate || 1;
+  const ch = pickVoice(await voicesFor(code));
+  if (tok !== speakToken) return false;
+  if (!ch) return playUrl(text, code, rate, tok);
+  if (IS_APP) {
+    const id = ++ttsId;
+    return new Promise((res) => {
+      appWait[id] = res; pending = (x) => { delete appWait[id]; res(x); };
+      native({ t: 'speak', id, text, lang: loc(code), code, rate, voice: ch.v.id, pitch: ch.pitch });
+    });
+  }
+  const wv = webVoices.find((x) => (x.voiceURI || x.name) === ch.v.id);
+  return new Promise((res) => {
+    const u = new SpeechSynthesisUtterance(text); u.voice = wv; u.lang = wv.lang; u.rate = rate; u.pitch = ch.pitch;
+    pending = res;
+    u.onend = () => { if (pending === res) { pending = null; res(tok === speakToken); } };
+    u.onerror = (e) => { if (pending === res) { pending = null; if (e.error === 'interrupted' || e.error === 'canceled') res(false); else playUrl(text, code, rate, tok).then(res); } };
+    speechSynthesis.speak(u);
+  });
+}
+async function speakAll(text, l, tok, onPiece) {
+  const pieces = chunkText(String(text).replace(/\s+/g, ' '));
+  for (let i = 0; i < pieces.length; i++) {
+    if (tok !== speakToken) return false;
+    onPiece && onPiece(i);
+    const ok = await speakPiece(pieces[i], l, tok);
+    if (!ok || tok !== speakToken) return false;
+  }
+  return true;
+}
+window.__native = (m) => {
+  if (!m || !m.t) return;
+  if (m.t === 'voiceList') onVoiceList(m);
+  else if (m.t === 'ttsDone' || m.t === 'ttsStopped') { const r = appWait[m.id]; if (r) { delete appWait[m.id]; if (pending) pending = null; r(m.t === 'ttsDone'); } }
+  else if (m.t === 'ttsMissing') { const r = appWait[m.id]; if (r) { delete appWait[m.id]; pending = null; playUrl(m.text, m.code || 'en', m.rate, speakToken).then(r); } }
+  else if (m.t === 'pdfDone') toast('PDF ready');
+  else if (m.t === 'pdfError') toast('Could not make PDF: ' + m.error);
+};
+
+/* ================= UI helpers ================= */
+let toastT;
+function toast(msg) {
+  let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600);
+}
+const IC = {
+  play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg>',
+  next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l8 6-8 6zM18 6v12"/></svg>',
+  pdf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>',
+  ear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H4zM17 14h3v6h-3z"/></svg>',
+  globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
+  stop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+const langChips = (cur, act) => '<div class="chips">' + LANGS.map(([c, , n]) => `<button class="chip${c === cur ? ' on' : ''}" data-act="${act}" data-v="${c}" aria-pressed="${c === cur}">${esc(n)}</button>`).join('') + '</div>';
+function openUrl(url) { if (IS_APP) native({ t: 'open', url }); else window.open(url, '_blank', 'noopener'); }
+
+/* ================= navigation ================= */
+let stack = [{ v: 'home' }];
+const cur = () => stack[stack.length - 1];
+function go(v, args) { stack.push(Object.assign({ v }, args || {})); render(); window.scrollTo(0, 0); }
+function back() {
+  if (stack.length > 1) { stack.pop(); render(); window.scrollTo(0, 0); return true; }
+  return false;
+}
+window.__back = () => { if (!back()) native({ t: 'exit' }); };
+
+function setHead(title, sub) {
+  $('#hTitle').textContent = title || 'HindavaDharma';
+  $('#hSub').textContent = sub || 'Sacred texts to read and hear';
+  $('#backBtn').hidden = stack.length <= 1;
+  document.title = (title && title !== 'HindavaDharma' ? title + ' · ' : '') + 'HindavaDharma';
+}
+const V = {};
+let renderSeq = 0;
+function render() {
+  const c = cur(); renderSeq++;
+  (V[c.v] || V.home)(c, renderSeq);
+  renderMini();
+}
+
+/* ---------- home ---------- */
+V.home = () => {
+  setHead();
+  const last = store.get('last', null);
+  let cont = '';
+  if (last) {
+    const { b } = findBook(last.book);
+    if (b) cont = `<button class="item" data-act="resume" style="border-color:var(--saf)"><span class="n" style="background:var(--saf);color:#fff">${IC.play}</span><span class="tx"><b>Continue: ${esc(last.label || b.title)}</b><small>${esc(b.title)} · tap to resume</small></span></button>`;
+  }
+  $('#view').innerHTML = `
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <div class="kick">Step 1 · Choose a religion</div>
+      <h1>Read and listen to sacred texts</h1>
+      <p class="muted" style="margin:0;line-height:1.5">Every book opens as a PDF and can be played aloud. Verses can be translated into ${esc(LANGS.slice(0, 4).map((l) => l[2]).join(', '))} and more.</p>
+    </section>
+    ${cont}
+    <div class="grid">${RELIGIONS.map((r, i) => `<button class="rel${i === 0 ? ' hi' : ''}" data-act="go" data-v="religion" data-r="${r.id}"><span class="sym" aria-hidden="true">${r.sym}</span><span><b>${esc(r.name)}</b><br><small>${esc(r.native)} · ${r.books.length} ${r.books.length === 1 ? 'book' : 'books'}</small></span></button>`).join('')}</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="kick">Verse of the day</div>
+      <div id="votd"><span class="spin"></span></div>
+    </div>
+    <div class="foot">HindavaDharma v${VERSION} · Developed by Subrahmanyam</div>`;
+  votd();
+};
+async function votd() {
+  const day = Math.floor(Date.now() / 864e5);
+  const counts = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78];
+  let n = day % 700, ch = 0; while (n >= counts[ch]) { n -= counts[ch]; ch++; }
+  const c = ch + 1, v = n + 1;
+  try {
+    const vs = await SRC.gita.verse(null, c, v);
+    const el = $('#votd'); if (!el) return;
+    el.innerHTML = `<div class="orig" style="font-size:19px">${esc(vs.orig)}</div><p style="margin:8px 0 12px;line-height:1.55">${esc(vs.en)}</p><button class="btn pri" data-act="openVerse" data-b="gita" data-ch="${c}" data-vv="${v}">${IC.play} Play Gita ${c}.${v}</button>`;
+  } catch (e) { const el = $('#votd'); if (el) el.innerHTML = '<span class="muted">Connect to the internet to see today\'s verse.</span>'; }
+}
+
+/* ---------- religion ---------- */
+V.religion = (c) => {
+  const r = RELIGIONS.find((x) => x.id === c.r) || RELIGIONS[0];
+  setHead(r.name, r.native + ' · choose a book');
+  $('#view').innerHTML = `
+    <div class="kick">Step 2 · Choose a book</div>
+    <div class="list">${r.books.map((b) => `
+      <div class="card book">
+        <div class="cover" aria-hidden="true">${b.glyph}</div>
+        <div class="tx"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small>
+          <div class="row" style="margin-top:10px">
+            <button class="btn pri" data-act="go" data-v="book" data-b="${b.id}">${b.kind === 'verse' ? IC.play + ' Verses' : IC.ear + ' Listen'}</button>
+            ${b.kind === 'text' || b.scan ? `<button class="btn" data-act="pdf" data-b="${b.id}">${IC.pdf} PDF</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('')}</div>
+    <p class="muted" style="font-size:13px;line-height:1.5;margin:0">Texts are public-domain editions from the Internet Archive and open scripture libraries.</p>`;
+};
+function pdfFor(b) {
+  if (b.kind === 'text') { if (b.parts.length === 1) openUrl(AR(b.parts[0].id, b.parts[0].pdf)); else go('book', { b: b.id }); }
+  else if (b.scan) openUrl(AR(b.scan.id, b.scan.pdf));
+}
+
+/* ---------- book ---------- */
+V.book = async (c, seq) => {
+  const { r, b } = findBook(c.b);
+  setHead(b.title, r.name);
+  const view = $('#view');
+  if (b.kind === 'text') {
+    const pos = POS[b.id];
+    view.innerHTML = `
+      <div class="card book"><div class="cover" aria-hidden="true">${b.glyph}</div><div class="tx"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small></div></div>
+      ${b.parts.map((p, i) => `
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <b style="font-size:15px">${esc(p.label)}</b>
+          <div class="row">
+            <button class="btn pri" data-act="read" data-b="${b.id}" data-p="${i}">${IC.ear} ${pos && pos.part === i ? 'Resume listening' : 'Read aloud'}</button>
+            <button class="btn" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button>
+            <button class="btn" data-act="open" data-u="https://archive.org/details/${esc(p.id)}">${IC.globe} View online</button>
+          </div>
+        </div>`).join('')}
+      <p class="muted" style="font-size:13px;line-height:1.5;margin:0">PDFs are scanned books and can be large (7–36 MB). Read aloud streams the text page by page, and can translate each passage into ${esc(langName(S.lang))} as it reads.</p>`;
+    return;
+  }
+  const src = SRC[b.src];
+  const parts = await src.parts();
+  let part = c.part || (POS[b.id] && POS[b.id].part) || (parts ? parts[0].id : null);
+  c.part = part;
+  view.innerHTML = `
+    <div class="card book"><div class="cover" aria-hidden="true">${b.glyph}</div><div class="tx"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small>
+      <div class="row" style="margin-top:10px">
+        <button class="btn pri" data-act="listenBook" data-b="${b.id}">${IC.play} ${POS[b.id] ? 'Resume' : 'Listen to whole book'}</button>
+        ${b.scan ? `<button class="btn" data-act="open" data-u="${esc(AR(b.scan.id, b.scan.pdf))}" title="${esc(b.scan.label)}">${IC.pdf} Scanned PDF</button>` : ''}
+      </div></div></div>
+    ${parts ? `<div class="kick">Book</div><div class="chips">${parts.map((p) => `<button class="chip${p.id === part ? ' on' : ''}" data-act="part" data-v="${esc(p.id)}">${esc(p.title)}</button>`).join('')}</div>` : ''}
+    <div class="kick">${b.src === 'quran' ? 'Surahs' : 'Chapters'}</div>
+    <div id="chs"><span class="spin"></span></div>`;
+  try {
+    const chs = await src.chapters(part);
+    if (seq !== renderSeq) return;
+    const box = $('#chs');
+    if (b.src === 'bible') box.innerHTML = '<div class="numgrid">' + chs.map((x) => `<button data-act="chapter" data-b="${b.id}" data-ch="${x.n}" aria-label="Chapter ${x.n}">${x.n}</button>`).join('') + '</div>';
+    else box.innerHTML = '<div class="list">' + chs.map((x) => `
+      <div class="item"><span class="n">${x.n}</span>
+        <button class="tx" style="border:0;background:none;padding:0;text-align:left" data-act="chapter" data-b="${b.id}" data-ch="${x.n}"><b>${esc(x.title)}</b><small>${esc(x.sub || '')}</small></button>
+        <button class="ib" style="border:1px solid #DDB185;color:var(--saf)" aria-label="Play ${esc(x.title)}" data-act="playChapter" data-b="${b.id}" data-ch="${x.n}">${IC.play}</button>
+      </div>`).join('') + '</div>';
+  } catch (e) { $('#chs').innerHTML = '<p class="muted">Could not load the list. Check your internet connection.</p>'; }
+};
+
+/* ---------- chapter (verse picker + PDF) ---------- */
+V.chapter = async (c, seq) => {
+  const { b } = findBook(c.b); const src = SRC[b.src];
+  const name = src.chapterName(c.ch, c.part);
+  setHead(name, b.title);
+  $('#view').innerHTML = `
+    <div class="row">
+      <button class="btn pri" data-act="playChapter" data-b="${b.id}" data-ch="${c.ch}">${IC.play} Play chapter</button>
+      <button class="btn" data-act="chapterPdf" data-b="${b.id}" data-ch="${c.ch}">${IC.pdf} Make PDF</button>
+    </div>
+    <p class="muted" style="margin:0;font-size:13px">Make PDF creates this ${b.src === 'quran' ? 'surah' : 'chapter'} with the original text and the ${esc(langName(S.lang))} translation (change the language in Settings).</p>
+    <div class="kick">Verses</div><div id="vs"><span class="spin"></span></div>`;
+  try {
+    const n = await src.count(c.part, c.ch);
+    if (seq !== renderSeq) return;
+    $('#vs').innerHTML = '<div class="numgrid">' + Array.from({ length: n }, (_, i) => `<button data-act="openVerse" data-b="${b.id}" data-ch="${c.ch}" data-vv="${i + 1}" aria-label="Verse ${i + 1}">${i + 1}</button>`).join('') + '</div>';
+  } catch (e) { $('#vs').innerHTML = '<p class="muted">Could not load verses. Check your internet connection.</p>'; }
+};
+
+/* ================= verse player ================= */
+const P = { active: false, playing: false, book: null, part: null, ch: 1, v: 1, count: 0, vs: null, tr: '', phase: '' };
+V.player = async (c, seq) => {
+  const { b } = findBook(P.book);
+  const src = SRC[b.src];
+  setHead(src.chapterName(P.ch, P.part) + ' · Verse ' + P.v, b.title);
+  const ol = src.origLang;
+  $('#view').innerHTML = `
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card verse">
+          <div id="orig" class="orig ${ol === 'ar' ? 'ar' : ol === 'en' ? 'en' : ''}" lang="${ol}"><span class="spin"></span></div>
+          <div id="translit" class="translit"></div>
+        </div>
+        <div class="row" style="gap:10px"><span class="muted" style="font-size:13px">${P.v} / <span id="cnt">${P.count || '…'}</span></span><div class="bar" style="flex:1"><i id="prog" style="width:${P.count ? (100 * P.v / P.count) : 0}%"></i></div></div>
+        <div class="ctrls">
+          <button class="cbtn" data-act="vprev" aria-label="Previous verse">${IC.prev}</button>
+          <button class="play" data-act="vplay" id="vplay" aria-label="${P.playing ? 'Pause' : 'Play'}">${P.playing ? IC.pause : IC.play}</button>
+          <button class="cbtn" data-act="vnext" aria-label="Next verse">${IC.next}</button>
+        </div>
+        <div class="row" style="justify-content:center;gap:12px">
+          <label class="sel" style="flex-direction:row;align-items:center">Play
+            <select data-change="mode"><option value="both"${S.mode === 'both' ? ' selected' : ''}>Verse + translation</option><option value="orig"${S.mode === 'orig' ? ' selected' : ''}>Verse only</option><option value="trans"${S.mode === 'trans' ? ' selected' : ''}>Translation only</option></select></label>
+          <label class="toggle"><input type="checkbox" data-change="auto"${S.auto ? ' checked' : ''}> Auto-play next</label>
+        </div>
+      </div>
+      <div class="trbox">
+        <b>Translate to</b>
+        ${langChips(S.lang, 'vlang')}
+        <div id="tr" class="trtext" lang="${S.lang}"><span class="spin"></span></div>
+        <div class="row">
+          <button class="btn" data-act="vplayTr">${IC.play} Play translation</button>
+          <button class="btn" data-act="chapterPdf" data-b="${b.id}" data-ch="${P.ch}">${IC.pdf} PDF of chapter</button>
+        </div>
+      </div>
+    </div>`;
+  await loadVerse(seq);
+};
+async function loadVerse(seq) {
+  const { b } = findBook(P.book); const src = SRC[b.src];
+  try {
+    if (!P.count) P.count = await src.count(P.part, P.ch);
+    const vs = await src.verse(P.part, P.ch, P.v);
+    P.vs = vs;
+    if (seq !== undefined && seq !== renderSeq) return vs;
+    if (cur().v === 'player') {
+      $('#orig').textContent = vs.orig; $('#translit').textContent = vs.translit || '';
+      $('#cnt').textContent = P.count; $('#prog').style.width = (100 * P.v / P.count) + '%';
+    }
+    POS[P.book] = { part: P.part, ch: P.ch, v: P.v }; savePos();
+    store.set('last', { book: P.book, label: vs.label, kind: 'verse' });
+    renderMini();
+    const want = S.lang;
+    verseIn(vs, want).then((t) => { P.tr = t; if (cur().v === 'player' && S.lang === want && P.vs === vs) $('#tr').textContent = t; })
+      .catch((e) => { if (cur().v === 'player') $('#tr').textContent = e.message; });
+    return vs;
+  } catch (e) {
+    if (cur().v === 'player') $('#orig').textContent = 'Could not load this verse. Check your internet connection.';
+    throw e;
+  }
+}
+function openPlayer(book, part, ch, v, play) {
+  stopAll();
+  Object.assign(P, { active: true, playing: false, book, part, ch: +ch, v: +v || 1, count: 0, vs: null, tr: '' });
+  if (cur().v === 'player') stack[stack.length - 1] = { v: 'player' }; else stack.push({ v: 'player' });
+  render(); window.scrollTo(0, 0);
+  if (play) vPlay();
+}
+async function vPlay() {
+  if (P.playing) { P.playing = false; stopSpeak(); updatePlayBtn(); renderMini(); return; }
+  R.playing = false; stopSpeak(); rBtn();
+  P.playing = true; updatePlayBtn(); renderMini();
+  const tok = ++speakToken;
+  while (P.playing && tok === speakToken) {
+    let vs;
+    try { vs = (P.vs && P.vs.label && !P.needLoad) ? P.vs : await loadVerse(); } catch (e) { P.playing = false; break; }
+    P.needLoad = false;
+    const { b } = findBook(P.book); const ol = SRC[b.src].origLang;
+    if (S.mode !== 'trans') {
+      hl('orig', true); P.phase = 'verse';
+      const ok = await speakAll(vs.orig.replace(/\|\|?/g, '. ').replace(/।/g, '. '), ol === 'ar' ? 'ar' : ol, tok);
+      hl('orig', false); if (!ok) break;
+    }
+    if (S.mode !== 'orig') {
+      let t; try { t = await verseIn(vs, S.lang); } catch (e) { toast(e.message); t = vs.en; }
+      if (tok !== speakToken) break;
+      hl('tr', true); P.phase = 'translation';
+      const ok = await speakAll(t, S.lang, tok);
+      hl('tr', false); if (!ok) break;
+    }
+    if (!S.auto) { P.playing = false; break; }
+    if (!(await vStep(1, true))) { P.playing = false; toast('End of book'); break; }
+    await sleep(350);
+  }
+  if (tok === speakToken) P.playing = false;
+  updatePlayBtn(); renderMini();
+}
+function hl(id, on) { const el = $('#' + id); if (el) el.classList.toggle('speak-on', on); }
+function updatePlayBtn() { const btn = $('#vplay'); if (btn) { btn.innerHTML = P.playing ? IC.pause : IC.play; btn.setAttribute('aria-label', P.playing ? 'Pause' : 'Play'); } }
+// move by one verse, crossing chapters; returns false at the very end
+async function vStep(d, fromLoop) {
+  const { b } = findBook(P.book); const src = SRC[b.src];
+  let { ch, v } = P; v += d;
+  if (v < 1) { if (ch <= 1) return false; ch--; v = await src.count(P.part, ch); }
+  else if (v > P.count) {
+    const chs = await src.chapters(P.part);
+    if (ch >= chs.length) return false;
+    ch++; v = 1;
+  }
+  if (ch !== P.ch) P.count = 0;
+  P.ch = ch; P.v = v; P.vs = null; P.needLoad = true;
+  if (cur().v === 'player') {
+    setHead(src.chapterName(P.ch, P.part) + ' · Verse ' + P.v, b.title);
+    $('#orig').innerHTML = '<span class="spin"></span>'; $('#translit').textContent = ''; $('#tr').innerHTML = '<span class="spin"></span>';
+  }
+  if (!fromLoop) {
+    const was = P.playing; P.playing = false; stopSpeak();
+    await loadVerse(); P.needLoad = false;
+    if (was) vPlay();
+  } else { await loadVerse(); P.needLoad = false; }
+  return true;
+}
+
+/* ---------- PDF of a chapter ---------- */
+async function chapterPdf(bookId, ch) {
+  const { r, b } = findBook(bookId); const src = SRC[b.src];
+  const part = b.src === 'bible' ? (cur().part || P.part || (POS[b.id] && POS[b.id].part) || BIBLE[0][0]) : null;
+  const lang = S.lang;
+  toast('Preparing PDF…');
+  try {
+    const n = await src.count(part, ch);
+    const verses = new Array(n);
+    let next = 1;
+    const worker = async () => { while (next <= n) { const v = next++; const vs = await src.verse(part, ch, v); let t = ''; try { t = await verseIn(vs, lang); } catch (e) { t = vs.en; } verses[v - 1] = { v, vs, t }; } };
+    await Promise.all([worker(), worker(), worker(), worker(), worker()]);
+    const ol = src.origLang;
+    const title = b.title + ' — ' + src.chapterName(ch, part);
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&family=Noto+Sans+Telugu&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+<style>@page{margin:18mm 16mm}body{font-family:Georgia,'Noto Sans Devanagari','Noto Sans Telugu',serif;color:#222;font-size:12pt}
+h1{color:#B54708;font-size:22pt;margin:0}h2{color:#7C2D12;font-size:13pt;font-weight:normal;margin:4px 0 0}.hd{border-bottom:3px solid #FF9933;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.om{font-family:'Noto Sans Devanagari',sans-serif;font-size:40pt;color:#B54708}.v{page-break-inside:avoid;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid #F1D2AE}
+.n{color:#B54708;font-weight:bold;font-size:10pt}.o{font-size:14pt;line-height:1.6;white-space:pre-line;${ol === 'ar' ? 'direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:17pt;' : ''}}
+.tl{font-style:italic;color:#666;font-size:10.5pt;white-space:pre-line;margin-top:4px}.t{margin-top:6px;line-height:1.55}.ft{margin-top:24px;font-size:9pt;color:#888;text-align:center}</style></head><body>
+<div class="hd"><div><h1>${esc(b.title)}</h1><h2>${esc(src.chapterName(ch, part))} · ${esc(r.name)} · translation: ${esc(langName(lang))}</h2></div><div class="om">ॐ</div></div>
+${verses.map((x) => `<div class="v"><div class="n">${x.v}</div>${ol !== 'en' ? `<div class="o">${esc(x.vs.orig)}</div>` : ''}${x.vs.translit ? `<div class="tl">${esc(x.vs.translit)}</div>` : ''}<div class="t">${esc(x.t)}</div></div>`).join('')}
+<div class="ft">Made with HindavaDharma · Developed by Subrahmanyam</div></body></html>`;
+    const fname = (b.title + ' ' + src.chapterName(ch, part) + ' ' + langName(lang === 'en' ? 'en' : lang)).replace(/[^A-Za-z0-9 ]/g, '').trim() || 'HindavaDharma';
+    if (IS_APP) { native({ t: 'pdf', html, name: fname }); return; }
+    const fr = document.createElement('iframe');
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(fr);
+    fr.contentDocument.open(); fr.contentDocument.write(html); fr.contentDocument.close();
+    setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast('Printing is blocked in this browser'); } setTimeout(() => fr.remove(), 60000); }, 1200);
+    toast('Choose "Save as PDF" in the print window');
+  } catch (e) { toast('Could not make PDF — check internet'); }
+}
+
+/* ================= text reader (scanned books) ================= */
+const PAGE = 9000;
+const R = { active: false, playing: false, book: null, part: 0, off: 0, next: 0, hist: [], total: 0, chunks: [], i: 0, full: null, url: '', trLang: 'off' };
+function cleanText(t) {
+  t = t.replace(/\r/g, '').replace(/\f/g, '\n\n').replace(/^.*(file:\/\/\/|\(\d+ of \d+\)\d|Digitized by|Google\s*$).*$/gm, '').replace(/(\w)-\n(\w)/g, '$1$2');
+  return t.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter((p) => p.length > 2 && !/^[\divxlcIVXLC.\s\-*]+$/.test(p) && !/^p\.\s*\d+$/i.test(p));
+}
+async function fetchPage(off) {
+  if (R.full != null) {
+    let end = Math.min(R.full.length, off + PAGE);
+    if (end < R.full.length) { const k = R.full.lastIndexOf('\n\n', end); end = k > off + PAGE * 0.4 ? k : (R.full.lastIndexOf(' ', end) > off ? R.full.lastIndexOf(' ', end) : end); }
+    return { text: R.full.slice(off, end), next: end >= R.full.length ? -1 : end };
+  }
+  const res = await fetch(R.url, { headers: { Range: 'bytes=' + off + '-' + (off + PAGE - 1) } });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (res.status === 200) { R.full = await res.text(); R.total = R.full.length; return fetchPage(off); }
+  const cr = res.headers.get('Content-Range'); if (cr) R.total = +cr.split('/')[1] || R.total;
+  const buf = new Uint8Array(await res.arrayBuffer());
+  let text = new TextDecoder('utf-8').decode(buf);
+  let skipped = 0;
+  if (R.trim) {   // after a jump the page starts mid-sentence: begin at the next paragraph or line
+    R.trim = false;
+    let k = text.indexOf('\n\n'); if (k < 0 || k > 3000) k = text.indexOf('\n');
+    if (k > 0) { skipped = new TextEncoder().encode(text.slice(0, k)).length; text = text.slice(k); }
+  }
+  const last = buf.length < PAGE;   // Content-Range is not exposed cross-origin, so a short read marks the end
+  if (!last) {
+    let k = text.lastIndexOf('\n\n'); if (k < text.length * 0.4) k = text.lastIndexOf(' ');
+    if (k > 0) text = text.slice(0, k);
+    return { text, next: off + skipped + new TextEncoder().encode(text).length };
+  }
+  return { text, next: -1 };
+}
+function openReader(bookId, part, play) {
+  stopAll();
+  const { b } = findBook(bookId); const p = b.parts[part];
+  const pos = POS[bookId] && POS[bookId].part === +part ? POS[bookId] : null;
+  Object.assign(R, { active: true, playing: false, book: bookId, part: +part, off: pos ? pos.off : 0, hist: pos ? pos.hist || [] : [], i: pos ? pos.i || 0 : 0, chunks: [], full: null, total: 0, url: AR(p.id, p.txt) });
+  if (cur().v === 'reader') stack[stack.length - 1] = { v: 'reader' }; else stack.push({ v: 'reader' });
+  render(); window.scrollTo(0, 0);
+  // total size (for the progress bar) comes from the Internet Archive file list
+  getJSON('https://archive.org/metadata/' + p.id + '/files').then((d) => { const f = (d.result || []).find((x) => x.name === p.txt); if (f && R.url === AR(p.id, p.txt)) { R.total = +f.size; const pc = Math.min(100, Math.round(100 * R.off / R.total)); if ($('#rprog')) { $('#rprog').style.width = pc + '%'; $('#rpc').textContent = pc + '%'; } } }).catch(() => {});
+  loadPage().then(() => { if (play) rPlay(); });
+}
+async function loadPage() {
+  const box = $('#page'); if (box) box.innerHTML = '<span class="spin"></span> Loading page…';
+  try {
+    const pg = await fetchPage(R.off);
+    R.next = pg.next;
+    const paras = cleanText(pg.text);
+    R.chunks = []; const html = [];
+    for (const p of paras) { html.push('<p>' + chunkText(p, 260).map((c) => { R.chunks.push(c); return `<span class="c" data-act="rchunk" data-i="${R.chunks.length - 1}">${esc(c)} </span>`; }).join('') + '</p>'); }
+    if (R.i >= R.chunks.length) R.i = 0;
+    if (cur().v === 'reader') {
+      $('#page').innerHTML = html.join('') || '<p class="muted">(blank page)</p>';
+      const pc = R.total ? Math.min(100, Math.round(100 * R.off / R.total)) : 0;
+      $('#rprog').style.width = pc + '%'; $('#rpc').textContent = pc + '%';
+      markChunk();
+    }
+    const { b } = findBook(R.book);
+    POS[R.book] = { part: R.part, off: R.off, hist: R.hist.slice(-200), i: R.i }; savePos();
+    store.set('last', { book: R.book, label: b.title + (b.parts.length > 1 ? ' · part ' + (R.part + 1) : ''), kind: 'text' });
+    renderMini();
+  } catch (e) {
+    if ($('#page')) $('#page').innerHTML = '<p class="muted">Could not load the text. Check your internet connection, or open the PDF instead.</p>';
+    throw e;
+  }
+}
+V.reader = () => {
+  const { b } = findBook(R.book); const p = b.parts[R.part];
+  setHead(b.title, b.parts.length > 1 ? 'Part ' + (R.part + 1) : 'Read aloud');
+  $('#view').innerHTML = `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;position:sticky;top:68px;z-index:5">
+      <div class="row" style="gap:10px"><div class="bar" style="flex:1"><i id="rprog"></i></div><span class="muted" style="font-size:12px" id="rpc">0%</span></div>
+      <label class="row" style="gap:10px;font-size:13px">Jump to <input type="range" min="0" max="99" step="1" value="0" data-change="seek" style="flex:1;accent-color:var(--saf)" aria-label="Jump to position in book"></label>
+      <div class="ctrls">
+        <button class="cbtn" data-act="rprev" aria-label="Previous page">${IC.prev}</button>
+        <button class="play" data-act="rplay" id="rplay" aria-label="${R.playing ? 'Pause' : 'Read aloud'}">${R.playing ? IC.pause : IC.play}</button>
+        <button class="cbtn" data-act="rnext" aria-label="Next page">${IC.next}</button>
+      </div>
+      <label class="sel" style="flex-direction:row;align-items:center;justify-content:center;gap:10px">Read in
+        <select data-change="rlang"><option value="off"${R.trLang === 'off' ? ' selected' : ''}>English (original)</option>${LANGS.filter((l) => l[0] !== 'en').map(([c, n, nn]) => `<option value="${c}"${R.trLang === c ? ' selected' : ''}>${esc(nn)} (${n}, translated)</option>`).join('')}</select></label>
+    </div>
+    <div id="rtr" class="trbox" hidden></div>
+    <div class="card page" id="page"><span class="spin"></span></div>
+    <div class="row"><button class="btn" data-act="rprev">${IC.prev} Previous page</button><button class="btn" data-act="rnext">Next page ${IC.next}</button><button class="btn" data-act="open" data-u="${esc(AR(p.id, p.pdf))}">${IC.pdf} Open PDF</button></div>
+    <p class="muted" style="font-size:13px;margin:0">Tap any sentence to start reading from there. The text comes from the scanned book, so it may contain small errors.</p>`;
+  if (R.chunks.length) loadPage().catch(() => {});
+};
+function markChunk() {
+  document.querySelectorAll('#page span.c.speak-on').forEach((e) => e.classList.remove('speak-on'));
+  const el = document.querySelector(`#page span.c[data-i="${R.i}"]`);
+  if (el && R.playing) { el.classList.add('speak-on'); const r = el.getBoundingClientRect(); if (r.top < 260 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+async function rPlay() {
+  if (R.playing) { R.playing = false; stopSpeak(); rBtn(); renderMini(); markChunk(); return; }
+  if (P.playing) { P.playing = false; }
+  stopSpeak();
+  R.playing = true; rBtn(); renderMini();
+  const tok = ++speakToken;
+  while (R.playing && tok === speakToken) {
+    if (R.i >= R.chunks.length) {
+      if (R.next < 0) { R.playing = false; toast('End of book'); break; }
+      R.hist.push(R.off); R.off = R.next; R.i = 0;
+      try { await loadPage(); } catch (e) { R.playing = false; break; }
+      continue;
+    }
+    markChunk();
+    let text = R.chunks[R.i], lang = 'en';
+    if (R.trLang !== 'off') {
+      try { text = await translate(text, 'en', R.trLang); lang = R.trLang; showRtr(text); } catch (e) { toast(e.message); }
+    }
+    if (tok !== speakToken) break;
+    const ok = await speakAll(text, lang, tok);
+    if (!ok) break;
+    R.i++;
+    POS[R.book] = Object.assign(POS[R.book] || {}, { i: R.i }); savePos();
+  }
+  if (tok === speakToken) R.playing = false;
+  rBtn(); renderMini(); markChunk();
+}
+function showRtr(t) { const box = $('#rtr'); if (!box) return; box.hidden = false; box.innerHTML = `<b>${esc(langName(R.trLang))}</b><div class="trtext" lang="${R.trLang}">${esc(t)}</div>`; }
+function rBtn() { const b = $('#rplay'); if (b) { b.innerHTML = R.playing ? IC.pause : IC.play; b.setAttribute('aria-label', R.playing ? 'Pause' : 'Read aloud'); } }
+async function rPage(d) {
+  const was = R.playing; R.playing = false; stopSpeak();
+  if (d > 0) { if (R.next < 0) { toast('Last page'); return; } R.hist.push(R.off); R.off = R.next; }
+  else { if (!R.hist.length) { toast('First page'); return; } R.off = R.hist.pop(); }
+  R.i = 0; await loadPage().catch(() => {}); window.scrollTo(0, 0);
+  if (was) rPlay();
+}
+function stopReader() { if (R.playing) { R.playing = false; stopSpeak(); rBtn(); } }
+function stopAll() { P.playing = false; R.playing = false; stopSpeak(); }
+
+/* ================= mini player ================= */
+function renderMini() {
+  const m = $('#mini'); const v = cur().v;
+  let html = '';
+  if (P.active && v !== 'player' && P.vs) {
+    html = `<div class="in"><div class="tx" data-act="toPlayer"><b>${P.playing ? 'Now playing' : 'Paused'} · ${esc(P.vs.label)}</b><small>${esc(findBook(P.book).b.title)} · ${esc(P.phase === 'translation' ? langName(S.lang) : 'verse')}</small></div><button class="ib" data-act="vplay" aria-label="${P.playing ? 'Pause' : 'Play'}">${P.playing ? IC.pause : IC.play}</button><button class="ib" data-act="closeMini" aria-label="Close player">✕</button></div>`;
+  } else if (R.active && v !== 'reader' && R.chunks.length) {
+    html = `<div class="in"><div class="tx" data-act="toReader"><b>${R.playing ? 'Reading aloud' : 'Paused'} · ${esc(findBook(R.book).b.title)}</b><small>${esc((R.chunks[R.i] || '').slice(0, 70))}</small></div><button class="ib" data-act="rplay" aria-label="${R.playing ? 'Pause' : 'Play'}">${R.playing ? IC.pause : IC.play}</button><button class="ib" data-act="closeMini" aria-label="Close player">✕</button></div>`;
+  }
+  m.innerHTML = html; m.hidden = !html;
+}
+
+/* ================= settings ================= */
+V.settings = () => {
+  setHead('Settings', 'Voice and translation');
+  $('#view').innerHTML = `
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <div><b>Translation language</b><p class="muted" style="margin:4px 0 10px;font-size:13px">Used by the verse player and for PDFs.</p>${langChips(S.lang, 'slang')}</div>
+      <label class="sel">Voice<select data-change="voice"><option value="female"${S.voice === 'female' ? ' selected' : ''}>Female</option><option value="male"${S.voice === 'male' ? ' selected' : ''}>Male</option></select></label>
+      <label class="sel">Speed<select data-change="rate">${[0.75, 0.9, 1, 1.15, 1.3].map((r) => `<option value="${r}"${+S.rate === r ? ' selected' : ''}>${r}×</option>`).join('')}</select></label>
+      <button class="btn" data-act="testVoice">${IC.play} Test voice in ${esc(langName(S.lang))}</button>
+      <p class="muted" style="margin:0;font-size:13px;line-height:1.5">If your phone has no voice for a language, an online voice is used. To add voices, install them in Android Settings → Text-to-speech.</p>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <b>About</b>
+      <span>HindavaDharma v${VERSION}</span>
+      <span>Developed by <b>Subrahmanyam</b></span>
+      <span class="muted" style="font-size:13px;line-height:1.5">Bhagavad Gita verses from the open Vedic Scriptures library; Bible text (KJV) from bible-api.com; Quran text and Pickthall translation from alquran.cloud; scanned books from the Internet Archive. Translations of verses into other languages are made automatically and may not be exact.</span>
+      ${IS_APP ? '' : '<a class="btn" href="https://github.com/vadlamanisubrahmanyam/HindavaDharma/releases/latest" target="_blank" rel="noopener">Get the Android app</a>'}
+    </div>`;
+};
+
+/* ================= events ================= */
+const ACT = {
+  back: () => window.__back(),
+  go: (d) => go(d.v, { r: d.r, b: d.b }),
+  pdf: (d) => pdfFor(findBook(d.b).b),
+  open: (d) => openUrl(d.u),
+  read: (d) => openReader(d.b, +d.p, false),
+  part: (d) => { cur().part = d.v; render(); },
+  chapter: (d) => go('chapter', { b: d.b, ch: +d.ch, part: cur().part }),
+  playChapter: (d) => openPlayer(d.b, cur().part || null, +d.ch, 1, true),
+  openVerse: (d) => openPlayer(d.b, cur().part || (POS[d.b] && POS[d.b].part) || null, +d.ch, +d.vv, d.b === 'gita' && cur().v === 'home'),
+  listenBook: (d) => { const p = POS[d.b] || {}; const { b } = findBook(d.b); const part = cur().part || p.part || (b.src === 'bible' ? BIBLE[0][0] : null); const same = !p.part || p.part === part; openPlayer(d.b, part, same && p.ch || 1, same && p.v || 1, true); },
+  chapterPdf: (d) => chapterPdf(d.b, +d.ch),
+  vplay: () => vPlay(),
+  vprev: () => vStep(-1).catch(() => {}),
+  vnext: () => vStep(1).then((ok) => { if (!ok) toast('End of book'); }).catch(() => {}),
+  vplayTr: async () => {
+    if (!P.vs) return; stopAll(); updatePlayBtn();
+    const tok = ++speakToken; let t; try { t = await verseIn(P.vs, S.lang); } catch (e) { return toast(e.message); }
+    hl('tr', true); await speakAll(t, S.lang, tok); hl('tr', false);
+  },
+  vlang: async (d) => {
+    S.lang = d.v; saveS();
+    document.querySelectorAll('[data-act="vlang"]').forEach((b) => { b.classList.toggle('on', b.dataset.v === d.v); b.setAttribute('aria-pressed', b.dataset.v === d.v); });
+    const tr = $('#tr'); tr.setAttribute('lang', d.v); tr.innerHTML = '<span class="spin"></span>';
+    if (P.vs) { const vs = P.vs; try { const t = await verseIn(vs, d.v); if (S.lang === d.v && P.vs === vs) tr.textContent = t; } catch (e) { tr.textContent = e.message; } }
+  },
+  slang: (d) => { S.lang = d.v; saveS(); render(); },
+  rplay: () => rPlay(),
+  rprev: () => rPage(-1),
+  rnext: () => rPage(1),
+  rchunk: (d) => { R.i = +d.i; if (R.playing) { R.playing = false; stopSpeak(); } rPlay(); },
+  toPlayer: () => { stack.push({ v: 'player' }); render(); },
+  toReader: () => { stack.push({ v: 'reader' }); render(); },
+  closeMini: () => { stopAll(); P.active = false; R.active = false; renderMini(); },
+  resume: () => {
+    const last = store.get('last', null); if (!last) return;
+    const p = POS[last.book] || {};
+    if (last.kind === 'text') openReader(last.book, p.part || 0, false); else openPlayer(last.book, p.part || null, p.ch || 1, p.v || 1, false);
+  },
+  testVoice: async () => { stopAll(); const tok = ++speakToken; let t = 'Om. Welcome to HindavaDharma.'; try { t = await translate(t, 'en', S.lang); } catch (e) {} speakAll(t, S.lang, tok); }
+};
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const f = ACT[el.dataset.act]; if (f) { e.preventDefault(); f(el.dataset); }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target.closest('[data-change]'); if (!el) return;
+  const k = el.dataset.change;
+  if (k === 'mode') { S.mode = el.value; saveS(); }
+  else if (k === 'auto') { S.auto = el.checked; saveS(); }
+  else if (k === 'voice') { S.voice = el.value; saveS(); }
+  else if (k === 'rate') { S.rate = +el.value; saveS(); }
+  else if (k === 'seek') {
+    if (!R.total) { toast('Still loading the book size, try again'); return; }
+    const was = R.playing; R.playing = false; stopSpeak();
+    R.hist.push(R.off); R.off = Math.floor(R.total * (+el.value) / 100); R.i = 0;
+    if (R.full != null) { const k = R.full.indexOf('\n', R.off); if (k > 0) R.off = k; } else R.trim = R.off > 0;
+    loadPage().then(() => { if (was) rPlay(); }).catch(() => {});
+  }
+  else if (k === 'rlang') { R.trLang = el.value; if (el.value === 'off') { const b = $('#rtr'); if (b) b.hidden = true; } }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stack.length > 1) back(); });
+render();
+</script>
+</body>
+</html>

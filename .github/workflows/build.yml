@@ -1,0 +1,100 @@
+name: Build HindavaDharma (APK + website)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the web app (single HTML file)
+        working-directory: web
+        run: node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  pages:
+    # Needs Settings -> Pages -> Source = "GitHub Actions". Failing here never blocks the APK.
+    needs: web
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  android:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_PASSWORD: hindava2026
+      KEY_ALIAS: hindavadharma
+      KEY_PASSWORD: hindava2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build the web app into app/webHtml.js
+        working-directory: web
+        run: node build.mjs
+      - name: Install app dependencies
+        working-directory: app
+        run: npm install --no-audit --no-fund
+      - name: Expo prebuild (fresh android/)
+        working-directory: app
+        run: npx expo prebuild --platform android --clean
+      - name: Add release keystore
+        working-directory: app
+        run: cp keystore/release.keystore android/app/release.keystore
+      - name: Patch build.gradle (signing)
+        working-directory: app
+        run: python3 scripts/patch_gradle.py android/app/build.gradle
+      - name: Build release APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Verify signature
+        working-directory: app
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          ls -lh "$APK"
+          "$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner" verify --verbose "$APK" | head -5
+          V=$(node -p "require('./app.json').expo.version")
+          echo "APP_VERSION=$V" >> "$GITHUB_ENV"
+          cp "$APK" HindavaDharma.apk
+          cp "$APK" "HindavaDharma-v$V.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HindavaDharma-apk
+          path: app/HindavaDharma.apk
+          if-no-files-found: error
+      - name: Publish APK as a release for this version (newest one is "latest")
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}
+          name: HindavaDharma v${{ env.APP_VERSION }}
+          body: |
+            Android build of HindavaDharma v${{ env.APP_VERSION }} (commit ${{ github.sha }}).
+            Download HindavaDharma-v${{ env.APP_VERSION }}.apk and install it over the old app; your reading positions and settings stay.
+            The version is shown in the app under Settings.
+          files: |
+            app/HindavaDharma-v${{ env.APP_VERSION }}.apk
+            app/HindavaDharma.apk
+          make_latest: true

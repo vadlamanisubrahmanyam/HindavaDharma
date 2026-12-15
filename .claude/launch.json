@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "hindavadharma", "runtimeExecutable": "node", "runtimeArgs": ["web/serve.mjs", "5200"], "port": 5200 } ] }

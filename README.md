@@ -19,6 +19,8 @@ Read and listen to sacred texts: choose a religion, open its books as PDF, have 
 | Christianity | Holy Bible (KJV, selected books) | Verse player + chapter PDF |
 | Islam | Holy Quran | Verse player (Arabic, transliteration, Pickthall) + scanned PDF |
 
+**Edition drop-down (every Hindu book):** *Original* reads the Sanskrit text (Awadhi for Ramcharitmanas) chapter by chapter from Wikisource: listen verse by verse, show a translation under each verse in the language you pick, first / previous / next / last chapter, carry on to the next chapter automatically, save a chapter as PDF. *English translation* is the scanned book above. The Gita also offers Edwin Arnold's English *Song Celestial*.
+
 Saffron theme with an Om and Swastika watermark. Reading and listening positions are remembered.
 
 ## Getting the APK
@@ -39,4 +41,4 @@ Every push to `main` builds a new APK (GitHub Actions → *Build HindavaDharma*)
 
 ## Sources
 
-Bhagavad Gita verses: vedicscriptures.github.io · Bible (KJV): bible-api.com · Quran: alquran.cloud · Scanned books: Internet Archive (public domain) · Verse translations into other languages are automatic (Google Translate) and may not be exact.
+Bhagavad Gita verses: vedicscriptures.github.io · Bible (KJV): bible-api.com · Quran: alquran.cloud · Scanned books: Internet Archive (public domain) · Original Sanskrit/Awadhi texts: sa.wikisource.org and hi.wikisource.org (CC BY-SA 4.0) · Verse translations into other languages are automatic (Google Translate) and may not be exact.
